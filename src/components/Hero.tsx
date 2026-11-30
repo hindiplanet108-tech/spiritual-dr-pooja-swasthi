@@ -68,7 +68,7 @@ export const Hero: React.FC<HeroProps> = ({
   const displayDesc = lang === 'hi' ? (heroContent?.desc_hi || t.heroDesc) : (heroContent?.desc_en || t.heroDesc);
   const displayFee = heroContent?.fee_badge || '₹5,100';
   const displayCta = lang === 'hi' ? (heroContent?.cta_primary_hi || t.bookBtn) : (heroContent?.cta_primary_en || t.bookBtn);
-  const displayBadge = lang === 'hi' ? (heroContent?.badge_text_hi || '40+ राष्ट्रीय सम्मान व फोटो गैलरी') : (heroContent?.badge_text_en || '40+ National Honors & Archive');
+  const displayBadge = lang === 'hi' ? (heroContent?.badge_text_hi || 'प्रमुख राष्ट्रीय सम्मान व फोटो गैलरी') : (heroContent?.badge_text_en || 'National Honors & Archive');
 
   return (
     <section className="relative pt-32 pb-10 sm:pt-36 md:pt-32 md:pb-12 overflow-hidden bg-gradient-to-br from-[#FAF8F5] via-white to-[#F3EFFA] text-[#1E162B] border-b border-[#E5DFD5]">

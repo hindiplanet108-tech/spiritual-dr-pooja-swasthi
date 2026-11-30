@@ -176,7 +176,7 @@ export const AdminPageBuilder: React.FC<AdminPageBuilderProps> = ({
         newBlock = {
           id: uniqueId,
           type: 'image',
-          url: '/assets/awards/IMMT.jpeg',
+          url: '/assets/aistudio/Life_time_achievement_award_IMMT_meerut_university_806bb320.jpeg',
           altText: 'चित्र विवरण',
           caption: 'चित्र कैप्शन',
           alignment: 'center',
@@ -189,9 +189,9 @@ export const AdminPageBuilder: React.FC<AdminPageBuilderProps> = ({
           heading: 'चित्र दीर्घा (Photo Gallery)',
           columns: 3,
           images: [
-            { url: '/assets/awards/IMMT.jpeg', caption: 'सम्मान समारोह' },
-            { url: '/assets/awards/iimt_lifetime_certificate.jpeg', caption: 'प्रशस्ति पत्र' },
-            { url: '/assets/awards/ashok_thakur_nafeed_award_2025.jpeg', caption: 'राष्ट्रीय अलंकरण' },
+            { url: '/assets/aistudio/Life_time_achievement_award_IMMT_meerut_university_806bb320.jpeg', caption: 'लाइफ टाइम अचीवमेंट अवार्ड — मेरठ' },
+            { url: '/assets/aistudio/Mahopadhyaya_samman_lucknow_9c909b86.jpeg', caption: 'महोपाध्याय सम्मान — लखनऊ' },
+            { url: '/assets/aistudio/Panjab_Governor_Gulab_Chand_Katariya_se_sammantit-1_a0fd33ee.jpeg', caption: 'पंजाब राज्यपाल सम्मान' },
           ],
         } as GalleryBlock;
         break;
@@ -673,7 +673,7 @@ export const AdminPageBuilder: React.FC<AdminPageBuilderProps> = ({
                               type="text"
                               value={(block as HeroBlock).bgImage || ''}
                               onChange={(e) => handleUpdateBlockField(index, 'bgImage', e.target.value)}
-                              placeholder="/assets/awards/IMMT.jpeg"
+                              placeholder="/assets/aistudio/Life_time_achievement_award_IMMT_meerut_university_806bb320.jpeg"
                               className="flex-1 px-3 py-2 rounded-xl bg-[#1c0f26] border border-[#D6B574]/30 text-xs text-white outline-hidden"
                             />
                             <button
@@ -758,7 +758,7 @@ export const AdminPageBuilder: React.FC<AdminPageBuilderProps> = ({
                               type="text"
                               value={(block as SingleImageBlock).url || ''}
                               onChange={(e) => handleUpdateBlockField(index, 'url', e.target.value)}
-                              placeholder="/assets/awards/IMMT.jpeg"
+                              placeholder="/assets/aistudio/Life_time_achievement_award_IMMT_meerut_university_806bb320.jpeg"
                               className="flex-1 px-3 py-2 rounded-xl bg-[#1c0f26] border border-[#D6B574]/30 text-xs text-white outline-hidden"
                             />
                             <button
@@ -916,7 +916,7 @@ export const AdminPageBuilder: React.FC<AdminPageBuilderProps> = ({
                           onClick={() => {
                             const newImages = [
                               ...((block as GalleryBlock).images || []),
-                              { url: '/assets/awards/IMMT.jpeg', caption: 'नया चित्र' },
+                              { url: '/assets/aistudio/Life_time_achievement_award_IMMT_meerut_university_806bb320.jpeg', caption: 'नया चित्र' },
                             ];
                             handleUpdateBlockField(index, 'images', newImages);
                           }}
@@ -1482,7 +1482,7 @@ export const AdminPageBuilder: React.FC<AdminPageBuilderProps> = ({
                   type="text"
                   value={ogImage}
                   onChange={(e) => setOgImage(e.target.value)}
-                  placeholder="/assets/awards/IMMT.jpeg"
+                  placeholder="/assets/aistudio/Life_time_achievement_award_IMMT_meerut_university_806bb320.jpeg"
                   className="flex-1 px-4 py-3 rounded-xl bg-[#1c0f26] border border-[#D6B574]/30 text-xs text-white outline-hidden focus:border-[#D6B574]"
                 />
                 <button

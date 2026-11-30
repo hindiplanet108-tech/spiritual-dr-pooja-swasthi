@@ -13,38 +13,74 @@
   },
   {
     "id": "med-2",
-    "filename": "IMMT.jpeg",
-    "originalName": "IMMT.jpeg",
-    "url": "/assets/awards/IMMT.jpeg",
+    "filename": "Life time achievement award IMMT meerut university.jpeg",
+    "originalName": "Life time achievement award IMMT meerut university.jpeg",
+    "url": "/assets/aistudio/Life_time_achievement_award_IMMT_meerut_university_806bb320.jpeg",
     "type": "image",
     "mimeType": "image/jpeg",
     "sizeBytes": 187107,
-    "altText": "आईआईएमटी विश्वविद्यालय मेरठ - राजस्थानी पावन गुलाबी साफा सम्मान",
-    "caption": "आईआईएमटी विश्वविद्यालय महासमागम में साफा सम्मान एवं लाइफटाइम अचीवमेंट",
-    "uploadedAt": "2026-10-27T03:57:00.000Z"
+    "altText": "Life time achievement award IMMT meerut university",
+    "caption": "आईआईएमटी विश्वविद्यालय, मेरठ द्वारा लाइफ टाइम अचीवमेंट अवार्ड",
+    "uploadedAt": "2026-11-30T00:00:00.000Z"
   },
   {
     "id": "med-3",
-    "filename": "iimt_lifetime_certificate.jpeg",
-    "originalName": "iimt_lifetime_certificate.jpeg",
-    "url": "/assets/awards/iimt_lifetime_certificate.jpeg",
+    "filename": "Mahopadhyaya samman lucknow.jpeg",
+    "originalName": "Mahopadhyaya samman lucknow.jpeg",
+    "url": "/assets/aistudio/Mahopadhyaya_samman_lucknow_9c909b86.jpeg",
     "type": "image",
     "mimeType": "image/jpeg",
     "sizeBytes": 195200,
-    "altText": "IIMT University Meerut Lifetime Achievement Citation Certificate",
-    "caption": "आईआईएमटी विश्वविद्यालय लाइफटाइम अचीवमेंट प्रशस्ति पत्र",
-    "uploadedAt": "2026-10-26T12:00:00.000Z"
+    "altText": "Mahopadhyaya samman lucknow",
+    "caption": "महोपाध्याय सम्मान — लखनऊ",
+    "uploadedAt": "2026-11-30T00:00:00.000Z"
+  },
+  {
+    "id": "med-4",
+    "filename": "India To ten award ujjain.jpeg",
+    "originalName": "India To ten award ujjain.jpeg",
+    "url": "/assets/aistudio/India_To_ten_award_ujjain_c6a011e3.jpeg",
+    "type": "image",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 210000,
+    "altText": "India Top Ten award Ujjain",
+    "caption": "इंडिया टॉप टेन अवार्ड — उज्जैन",
+    "uploadedAt": "2026-11-30T00:00:00.000Z"
   },
   {
     "id": "med-5",
-    "filename": "ashok_thakur_nafeed_award_2025.jpeg",
-    "originalName": "ashok_thakur_nafeed_award_2025.jpeg",
-    "url": "/assets/awards/ashok_thakur_nafeed_award_2025.jpeg",
+    "filename": "Uttarakhand governor Lt. General Gurmeet singh ji dwara sammanit.jpeg",
+    "originalName": "Uttarakhand governor Lt. General Gurmeet singh ji dwara sammanit.jpeg",
+    "url": "/assets/aistudio/Uttarakhand_governor_Lt._General_Gurmeet_singh_ji_dwara_sammanit_cf9c055f.jpeg",
+    "type": "image",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 205000,
+    "altText": "Uttarakhand governor Lt. General Gurmeet singh ji dwara sammanit",
+    "caption": "उत्तराखंड के माननीय राज्यपाल ले. ज. गुरमीत सिंह जी द्वारा सम्मानित",
+    "uploadedAt": "2026-11-30T00:00:00.000Z"
+  },
+  {
+    "id": "med-6",
+    "filename": "Kashi hindu viswavidhyalay varansi mai acharya chandramoli ji dwara sammanit.jpeg",
+    "originalName": "Kashi hindu viswavidhyalay varansi mai acharya chandramoli ji dwara sammanit.jpeg",
+    "url": "/assets/aistudio/Kashi_hindu_viswavidhyalay_varansi__mai_acharya_chandramoli_ji_dwara_sammanit_cfe480d3.jpeg",
+    "type": "image",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 220000,
+    "altText": "Kashi hindu viswavidhyalay varansi mai acharya chandramoli ji dwara sammanit",
+    "caption": "काशी हिन्दू विश्वविद्यालय वाराणसी में आचार्य चंद्रमौली जी द्वारा सम्मानित",
+    "uploadedAt": "2026-11-30T00:00:00.000Z"
+  },
+  {
+    "id": "med-7",
+    "filename": "Panjab Governor Gulab Chand Katariya se sammantit.jpeg",
+    "originalName": "Panjab Governor Gulab Chand Katariya se sammantit.jpeg",
+    "url": "/assets/aistudio/Panjab_Governor_Gulab_Chand_Katariya_se_sammantit-1_a0fd33ee.jpeg",
     "type": "image",
     "mimeType": "image/jpeg",
     "sizeBytes": 224100,
-    "altText": "National Director of NAFED Honoring Dr. Pooja Awasthi",
-    "caption": "नाफेड नेशनल डायरेक्टर श्री अशोक ठाकुर द्वारा राष्ट्रीय सम्मान",
-    "uploadedAt": "2026-10-26T16:00:00.000Z"
+    "altText": "Panjab Governor Gulab Chand Katariya se sammantit",
+    "caption": "पंजाब के माननीय राज्यपाल श्री गुलाब चंद कटारिया जी से सम्मानित",
+    "uploadedAt": "2026-11-30T00:00:00.000Z"
   }
 ]

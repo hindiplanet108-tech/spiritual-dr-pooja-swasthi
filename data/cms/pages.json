@@ -78,16 +78,16 @@
         "columns": 3,
         "images": [
           {
-            "url": "/assets/awards/IMMT.jpeg",
-            "caption": "आईआईएमटी विश्वविद्यालय मेरठ - साफा सम्मान"
+            "url": "/assets/aistudio/Life_time_achievement_award_IMMT_meerut_university_806bb320.jpeg",
+            "caption": "लाइफ टाइम अचीवमेंट अवार्ड — आईआईएमटी विश्वविद्यालय मेरठ"
           },
           {
-            "url": "/assets/awards/iimt_lifetime_certificate.jpeg",
-            "caption": "लाइफटाइम अचीवमेंट सम्मान पत्र"
+            "url": "/assets/aistudio/Mahopadhyaya_samman_lucknow_9c909b86.jpeg",
+            "caption": "महोपाध्याय सम्मान — लखनऊ"
           },
           {
-            "url": "/assets/awards/ashok_thakur_nafeed_award_2025.jpeg",
-            "caption": "डायनामिक एक्सीलेंस राष्ट्रीय सम्मान"
+            "url": "/assets/aistudio/Panjab_Governor_Gulab_Chand_Katariya_se_sammantit-1_a0fd33ee.jpeg",
+            "caption": "पंजाब के माननीय राज्यपाल श्री गुलाब चंद कटारिया जी से सम्मानित"
           }
         ]
       },
@@ -125,7 +125,7 @@
         "chakra healing",
         "dr pooja awasthi"
       ],
-      "ogImage": "/assets/awards/IMMT.jpeg"
+      "ogImage": "/assets/aistudio/Life_time_achievement_award_IMMT_meerut_university_806bb320.jpeg"
     },
     "blocks": [
       {
@@ -133,7 +133,7 @@
         "type": "hero",
         "title": "रुद्राक्ष एवं सिद्ध रत्न चिकित्सा",
         "subtitle": "असली नेपाली रुद्राक्ष और सही विधि से शुद्ध किए गए रत्न",
-        "bgImage": "/assets/awards/IMMT.jpeg",
+        "bgImage": "/assets/aistudio/Life_time_achievement_award_IMMT_meerut_university_806bb320.jpeg",
         "ctaText": "रत्न व रुद्राक्ष परामर्श बुक करें",
         "ctaLink": "#contact"
       },

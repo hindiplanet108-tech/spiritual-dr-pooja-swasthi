@@ -1,5 +1,5 @@
 /**
- * Client-side persistent storage for authentic photos and award certificates
+ * Client-side persistent storage for authentic photos and media assets
  * using IndexedDB and LocalStorage fallback.
  */
 
@@ -27,13 +27,11 @@ function openDB(): Promise<IDBDatabase | null> {
 }
 
 export async function getStoredMedia(key: string): Promise<string | null> {
-  // Check localStorage first for instant read
   try {
     const cached = localStorage.getItem(`pooja_media_${key}`);
     if (cached) return cached;
   } catch {}
 
-  // Then check IndexedDB
   try {
     const db = await openDB();
     if (!db) return null;
@@ -57,7 +55,6 @@ export async function getStoredMedia(key: string): Promise<string | null> {
 
 export async function saveStoredMedia(key: string, dataUrl: string): Promise<boolean> {
   try {
-    // Save to localStorage if size allows
     try {
       localStorage.setItem(`pooja_media_${key}`, dataUrl);
     } catch {
@@ -93,4 +90,43 @@ export async function removeStoredMedia(key: string): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+/**
+ * Purges all cached award overrides from browser memory (LocalStorage & IndexedDB)
+ * so the gallery always matches the committed source assets across AI Studio, GitHub, and Vercel.
+ */
+export async function clearAwardStoredMedia(): Promise<void> {
+  if (typeof window === 'undefined') return;
+
+  try {
+    const keysToRemove: string[] = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('pooja_media_award_')) {
+        keysToRemove.push(k);
+      }
+    }
+    keysToRemove.forEach((k) => localStorage.removeItem(k));
+  } catch {}
+
+  try {
+    const db = await openDB();
+    if (!db) return;
+    await new Promise<void>((resolve) => {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      const store = tx.objectStore(STORE_NAME);
+      const req = store.getAllKeys();
+      req.onsuccess = () => {
+        const allKeys = req.result || [];
+        allKeys.forEach((k) => {
+          if (typeof k === 'string' && k.startsWith('award_')) {
+            store.delete(k);
+          }
+        });
+        resolve();
+      };
+      req.onerror = () => resolve();
+    });
+  } catch {}
 }
