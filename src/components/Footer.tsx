@@ -326,7 +326,7 @@ export const Footer: React.FC<FooterProps> = ({
 
         </div>
 
-        {/* Actual Live Visitors & Traffic Counter (Starts from 1,005) */}
+        {/* Actual Live Visitors & Traffic Counter (Starts from 10,009) */}
         <LiveTrafficCounter lang={lang} variant="footer" />
 
         {/* Ethical Disclaimer */}

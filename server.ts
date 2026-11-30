@@ -764,10 +764,10 @@ app.post('/api/reviews/:id/helpful', (req: Request, res: Response) => {
 });
 
 // ==========================================
-// 6b-2. ACTUAL LIVE VISITORS & TRAFFIC COUNTER (START FROM 1005)
+// 6b-2. ACTUAL LIVE VISITORS & TRAFFIC COUNTER (START FROM 10009)
 // ==========================================
 const TRAFFIC_FILE = path.join(DATA_DIR, 'traffic.json');
-const DEFAULT_TRAFFIC_START = 1005;
+const DEFAULT_TRAFFIC_START = 10009;
 const LIVE_SESSION_TTL_MS = 60 * 1000; // 60 seconds active heartbeat window
 
 interface TrafficDataStore {
@@ -805,7 +805,7 @@ function readTrafficData(): TrafficDataStore {
     lastVisitAt: null,
   };
   const data = readJsonFile<TrafficDataStore>(TRAFFIC_FILE, defaultStore);
-  if (typeof data.startFrom !== 'number' || data.startFrom < 1005) {
+  if (typeof data.startFrom !== 'number' || data.startFrom < 10009) {
     data.startFrom = DEFAULT_TRAFFIC_START;
   }
   if (!Array.isArray(data.countedSessionIds)) data.countedSessionIds = [];
@@ -949,7 +949,7 @@ app.get('/api/traffic/stats', (_req: Request, res: Response) => {
   return res.json(buildTrafficStatsResponse(data));
 });
 
-// Admin endpoint to inspect or update baseline startFrom (default 1005)
+// Admin endpoint to inspect or update baseline startFrom (default 10009)
 app.put('/api/admin/traffic/config', requireAuth, (req: AuthRequest, res: Response) => {
   const { startFrom } = req.body || {};
   const data = readTrafficData();

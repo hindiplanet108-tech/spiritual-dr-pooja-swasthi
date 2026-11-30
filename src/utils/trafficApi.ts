@@ -20,9 +20,9 @@ export interface LiveTrafficStats {
 }
 
 const DEFAULT_TRAFFIC_STATS: LiveTrafficStats = {
-  startFrom: 1005,
-  totalVisitors: 1005,
-  totalPageViews: 1005,
+  startFrom: 10009,
+  totalVisitors: 10009,
+  totalPageViews: 10009,
   recordedVisits: 0,
   recordedPageViews: 0,
   todayVisitors: 0,

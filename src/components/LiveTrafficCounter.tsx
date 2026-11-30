@@ -15,6 +15,7 @@ export const LiveTrafficCounter: React.FC<LiveTrafficCounterProps> = ({
 }) => {
   const stats = useTrafficStats();
 
+  const formattedStartBase = (stats.startFrom || 10009).toLocaleString('en-IN');
   const formattedTotalVisitors = stats.totalVisitors.toLocaleString('en-IN');
   const formattedTotalViews = stats.totalPageViews.toLocaleString('en-IN');
   const formattedToday = stats.todayVisitors.toLocaleString('en-IN');
@@ -69,8 +70,8 @@ export const LiveTrafficCounter: React.FC<LiveTrafficCounterProps> = ({
             </div>
             <p className="text-[11px] text-[#5D556A] mt-0.5">
               {lang === 'hi'
-                ? 'अभी ऑनलाइन लोग और कुल विज़िटर्स की असली गिनती (1,005 से शुरू)'
-                : 'Real-time active sessions & verified visitor statistics (Starting Base: 1,005)'}
+                ? `अभी ऑनलाइन लोग और कुल विज़िटर्स की असली गिनती (${formattedStartBase} से शुरू)`
+                : `Real-time active sessions & verified visitor statistics (Starting Base: ${formattedStartBase})`}
             </p>
           </div>
         </div>
@@ -88,7 +89,7 @@ export const LiveTrafficCounter: React.FC<LiveTrafficCounterProps> = ({
             </div>
           </div>
 
-          {/* 2. Total Visitors (Starts from 1005) */}
+          {/* 2. Total Visitors (Starts from 10,009) */}
           <div className="px-4 py-2.5 rounded-xl bg-[#FBF5E6] border border-[#DEC38C] flex flex-col justify-center">
             <div className="flex items-center gap-1 text-[10px] uppercase tracking-wider text-[#7A5311] font-bold">
               <Users size={11} />

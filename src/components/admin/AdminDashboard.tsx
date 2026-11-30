@@ -238,7 +238,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         </div>
       </div>
 
-      {/* Actual Live Visitors & Website Traffic Counter (Start Base: 1,005) */}
+      {/* Actual Live Visitors & Website Traffic Counter (Start Base: 10,009) */}
       <div className="rounded-3xl bg-gradient-to-r from-[#24152F] via-[#2b1838] to-[#1c0f26] border border-[#D6B574]/40 shadow-xl p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div className="flex items-center gap-3">
@@ -297,8 +297,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             </div>
             <p className="text-[11px] text-[#EAE2F4]/65">
               {lang === 'hi'
-                ? `${trafficStats.startFrom} से प्रारंभ + ${trafficStats.recordedVisits} नए`
-                : `Base ${trafficStats.startFrom} + ${trafficStats.recordedVisits} tracked`}
+                ? `${trafficStats.startFrom.toLocaleString('en-IN')} से प्रारंभ + ${trafficStats.recordedVisits} नए`
+                : `Base ${trafficStats.startFrom.toLocaleString('en-IN')} + ${trafficStats.recordedVisits} tracked`}
             </p>
           </div>
 

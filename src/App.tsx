@@ -134,7 +134,7 @@ function MainApp() {
   const [isBankUpiModalOpen, setIsBankUpiModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<string>('Vedic Numerology (₹5,100)');
 
-  // Track real live visitors & page views starting from 1005
+  // Track real live visitors & page views starting from 10,009
   const activeTrackedPath =
     currentView === 'tariff'
       ? '/tariff'
