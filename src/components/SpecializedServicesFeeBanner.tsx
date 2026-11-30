@@ -90,6 +90,8 @@ export const SpecializedServicesFeeBanner: React.FC<SpecializedServicesFeeBanner
               <img
                 src={poojaAuthenticPhoto}
                 alt="Dr. Pooja Awasthi"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover object-top rounded-xl"
                 onError={(e) => {
                   const target = e.currentTarget;
@@ -130,6 +132,8 @@ export const SpecializedServicesFeeBanner: React.FC<SpecializedServicesFeeBanner
               <img
                 src="/assets/aistudio/Screenshot_2026-11-17_120046_1b5aa9a9.png"
                 alt={`UPI QR Code - ${accountHolder} (${upiId})`}
+                loading="lazy"
+                decoding="async"
                 className="w-28 h-28 object-contain rounded-lg"
                 onError={(e) => {
                   const target = e.currentTarget;

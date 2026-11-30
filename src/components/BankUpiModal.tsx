@@ -84,6 +84,7 @@ export const BankUpiModal: React.FC<BankUpiModalProps> = ({ isOpen, onClose, lan
                 <img
                   src={paymentData.qrImage}
                   alt={`UPI QR Code - ${paymentData.accountHolder} (${paymentData.upiId})`}
+                  decoding="async"
                   className="w-40 h-40 object-contain rounded-lg"
                   onError={(e) => {
                     const target = e.currentTarget;

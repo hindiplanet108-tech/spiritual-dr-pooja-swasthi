@@ -128,6 +128,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                     <img
                       src={srv.image}
                       alt={srv.title}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       referrerPolicy="no-referrer"
                       onError={(e) => {
@@ -242,6 +244,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                       <img
                         src={item.image || '/assets/images/vedic_numerology_sacred_cosmos_1792557572243.jpg'}
                         alt={item.title}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                         onError={(e) => {
                           (e.target as HTMLImageElement).src = '/assets/images/hero_celestial_sacred_geometry_1792557572251.jpg';
@@ -344,6 +348,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
               <img
                 src={selectedServiceModal.image || '/assets/images/vedic_numerology_sacred_cosmos_1792557572243.jpg'}
                 alt={selectedServiceModal.title}
+                decoding="async"
                 className="w-full h-full object-cover"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = '/assets/images/hero_celestial_sacred_geometry_1792557572251.jpg';
@@ -430,6 +435,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                   <img
                     src="/assets/aistudio/Screenshot_2026-11-17_120046_1b5aa9a9.png"
                     alt="UPI QR Code - Pooja Awasthi (9105731969@upi)"
+                    loading="lazy"
+                    decoding="async"
                     className="w-20 h-20 object-contain rounded-lg"
                     onError={(e) => {
                       const target = e.currentTarget;

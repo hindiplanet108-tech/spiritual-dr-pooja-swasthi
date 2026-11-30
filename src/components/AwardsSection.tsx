@@ -72,6 +72,8 @@ export const AwardsSection: React.FC<AwardsSectionProps> = ({ lang }) => {
                     <img
                       src={award.imageUrl}
                       alt={award.alt}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-950/75 via-slate-900/20 to-transparent pointer-events-none" />
@@ -163,6 +165,7 @@ export const AwardsSection: React.FC<AwardsSectionProps> = ({ lang }) => {
               <img
                 src={selectedAward.imageUrl || poojaAuthenticPhoto}
                 alt={selectedAward.alt}
+                decoding="async"
                 className="w-full h-full object-contain rounded-lg"
               />
             </div>

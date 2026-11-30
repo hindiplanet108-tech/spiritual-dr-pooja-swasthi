@@ -77,6 +77,8 @@ export const Hero: React.FC<HeroProps> = ({
         <img
           src={heroGeometryBg}
           alt=""
+          aria-hidden="true"
+          decoding="async"
           className="w-full h-full object-cover object-center animate-[spin_200s_linear_infinite]"
         />
       </div>
@@ -141,7 +143,7 @@ export const Hero: React.FC<HeroProps> = ({
                 className="w-full sm:w-auto h-12 px-5 bg-white hover:bg-[#F4F0FA] text-[#522B8A] border border-[#DFD5F0] rounded-xl font-semibold text-xs tracking-wide transition-all flex items-center justify-center gap-2 shadow-xs"
               >
                 <Trophy size={14} className="text-[#B48228]" />
-                <span>{lang === 'hi' ? '40+ सम्मान गैलरी' : '40+ Honors Gallery'}</span>
+                <span>{lang === 'hi' ? '6 राष्ट्रीय सम्मान गैलरी' : '6 Honors Gallery'}</span>
               </a>
 
               {onCalculateVedic && (
@@ -181,6 +183,9 @@ export const Hero: React.FC<HeroProps> = ({
                 <img
                   src={displayPhoto}
                   alt="Dr. Pooja Awasthi - Spiritual Guide & Vedic Numerologist"
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
                   className="w-full h-full object-cover object-top transition-transform duration-700 group-hover/frame:scale-[1.03] cursor-pointer"
                   onClick={() => setShowLightbox(true)}
                   onError={handleImageError}
@@ -241,7 +246,7 @@ export const Hero: React.FC<HeroProps> = ({
       <div className="mt-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#EFECE6] p-4 rounded-2xl bg-white border border-[#E6DFD3] shadow-sm">
           <div className="text-center p-3">
-            <div className="font-cinzel text-2xl md:text-3xl font-bold text-[#522B8A] tabular-nums">40+</div>
+            <div className="font-cinzel text-2xl md:text-3xl font-bold text-[#522B8A] tabular-nums">6</div>
             <div className="text-xs text-[#4A4356] font-medium mt-1">
               {t.awardsNav}
             </div>
@@ -292,6 +297,7 @@ export const Hero: React.FC<HeroProps> = ({
               <img
                 src={photoUrl}
                 alt="Dr. Pooja Awasthi - Original Portrait"
+                decoding="async"
                 className="w-full max-h-[75vh] object-contain rounded-xl mx-auto"
                 onError={handleImageError}
               />

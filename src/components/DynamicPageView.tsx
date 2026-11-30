@@ -326,6 +326,7 @@ export const DynamicPageView: React.FC<DynamicPageViewProps> = ({
                     className="max-h-[500px] w-auto mx-auto rounded-2xl object-cover hover:scale-[1.01] transition-transform duration-300 cursor-pointer"
                     onClick={() => setActiveLightboxImg({ url: img.url, caption: img.caption })}
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 {img.caption && (
@@ -372,6 +373,7 @@ export const DynamicPageView: React.FC<DynamicPageViewProps> = ({
                           alt={img.caption || 'Gallery Image'}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           loading="lazy"
+                          decoding="async"
                         />
                       </div>
                       {img.caption && (
@@ -624,6 +626,7 @@ export const DynamicPageView: React.FC<DynamicPageViewProps> = ({
             <img
               src={activeLightboxImg.url}
               alt={activeLightboxImg.caption || 'Enlarged View'}
+              decoding="async"
               className="max-h-[80vh] w-auto rounded-2xl object-contain"
             />
             {activeLightboxImg.caption && (

@@ -83,6 +83,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ lang, onBookClick })
                 <img
                   src={displayPhoto}
                   alt="Dr. Pooja Awasthi with Tarot & Healing Crystals"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-top transition-transform duration-700 group-hover/img:scale-[1.03]"
                   onError={(e) => {
                     const target = e.currentTarget;
@@ -319,6 +321,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ lang, onBookClick })
               <img
                 src={poojaAuthenticPhoto}
                 alt="Dr. Pooja Awasthi - Original Portrait"
+                decoding="async"
                 className="w-full max-h-[75vh] object-contain rounded-xl mx-auto"
                 onError={(e) => {
                   const target = e.currentTarget;

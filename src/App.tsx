@@ -1,39 +1,99 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { AboutSection } from './components/AboutSection';
 import { ServicesSection } from './components/ServicesSection';
-import { VedicCalculatorSection } from './components/VedicCalculatorSection';
-import { TarotOracleSection } from './components/TarotOracleSection';
-import { AwardsSection } from './components/AwardsSection';
 import { PricingConsultationSection } from './components/PricingConsultationSection';
 import { FaqSection } from './components/FaqSection';
-import { TestimonialsSection } from './components/TestimonialsSection';
-import { ContactBookingSection } from './components/ContactBookingSection';
 import { Footer } from './components/Footer';
-import { LanguageSelectorModal } from './components/LanguageSelectorModal';
-import { TariffView } from './components/TariffView';
-import { BankUpiModal } from './components/BankUpiModal';
-import { DynamicPageView } from './components/DynamicPageView';
-import { AdminLogin } from './components/admin/AdminLogin';
-import { AdminLayout } from './components/admin/AdminLayout';
-import { AdminDashboard } from './components/admin/AdminDashboard';
-import { AdminPageList } from './components/admin/AdminPageList';
-import { AdminPageBuilder } from './components/admin/AdminPageBuilder';
-import { AdminMediaLibrary } from './components/admin/AdminMediaLibrary';
-import { AdminSettings } from './components/admin/AdminSettings';
-import { AdminSiteEditor } from './components/admin/AdminSiteEditor';
-import { AdminSeoDashboard } from './components/admin/AdminSeoDashboard';
 import { SEOHead } from './components/SEOHead';
 import { SocialShare } from './components/SocialShare';
 import { SiteContentProvider } from './utils/siteContentContext';
-import { isUserAuthenticated, CMSPage } from './utils/cmsApi';
+import { isUserAuthenticated } from './utils/cmsApi';
 import { MessageSquare, ArrowUp, QrCode, Sparkles } from 'lucide-react';
-import { getTranslation } from './data/translations';
 import { useTrafficTracker } from './utils/trafficApi';
+
+// Lazy-loaded below-the-fold homepage sections
+const VedicCalculatorSection = lazy(() =>
+  import('./components/VedicCalculatorSection').then((m) => ({ default: m.VedicCalculatorSection }))
+);
+const TarotOracleSection = lazy(() =>
+  import('./components/TarotOracleSection').then((m) => ({ default: m.TarotOracleSection }))
+);
+const AwardsSection = lazy(() =>
+  import('./components/AwardsSection').then((m) => ({ default: m.AwardsSection }))
+);
+const TestimonialsSection = lazy(() =>
+  import('./components/TestimonialsSection').then((m) => ({ default: m.TestimonialsSection }))
+);
+const ContactBookingSection = lazy(() =>
+  import('./components/ContactBookingSection').then((m) => ({ default: m.ContactBookingSection }))
+);
+
+// Lazy-loaded secondary pages & modals (excluded from initial homepage payload)
+const TariffView = lazy(() =>
+  import('./components/TariffView').then((m) => ({ default: m.TariffView }))
+);
+const DynamicPageView = lazy(() =>
+  import('./components/DynamicPageView').then((m) => ({ default: m.DynamicPageView }))
+);
+const LanguageSelectorModal = lazy(() =>
+  import('./components/LanguageSelectorModal').then((m) => ({ default: m.LanguageSelectorModal }))
+);
+const BankUpiModal = lazy(() =>
+  import('./components/BankUpiModal').then((m) => ({ default: m.BankUpiModal }))
+);
+
+// Lazy-loaded Admin CMS Portal (only loaded when visiting /admin)
+const AdminLogin = lazy(() =>
+  import('./components/admin/AdminLogin').then((m) => ({ default: m.AdminLogin }))
+);
+const AdminLayout = lazy(() =>
+  import('./components/admin/AdminLayout').then((m) => ({ default: m.AdminLayout }))
+);
+const AdminDashboard = lazy(() =>
+  import('./components/admin/AdminDashboard').then((m) => ({ default: m.AdminDashboard }))
+);
+const AdminPageList = lazy(() =>
+  import('./components/admin/AdminPageList').then((m) => ({ default: m.AdminPageList }))
+);
+const AdminPageBuilder = lazy(() =>
+  import('./components/admin/AdminPageBuilder').then((m) => ({ default: m.AdminPageBuilder }))
+);
+const AdminMediaLibrary = lazy(() =>
+  import('./components/admin/AdminMediaLibrary').then((m) => ({ default: m.AdminMediaLibrary }))
+);
+const AdminSettings = lazy(() =>
+  import('./components/admin/AdminSettings').then((m) => ({ default: m.AdminSettings }))
+);
+const AdminSiteEditor = lazy(() =>
+  import('./components/admin/AdminSiteEditor').then((m) => ({ default: m.AdminSiteEditor }))
+);
+const AdminSeoDashboard = lazy(() =>
+  import('./components/admin/AdminSeoDashboard').then((m) => ({ default: m.AdminSeoDashboard }))
+);
 
 type ViewMode = 'home' | 'tariff' | 'admin' | 'dynamic-page';
 type AdminTab = 'dashboard' | 'site-editor' | 'pages' | 'create-page' | 'media' | 'settings' | 'seo';
+
+const PageLoaderFallback: React.FC<{ dark?: boolean }> = ({ dark }) => (
+  <div
+    className={`min-h-[70vh] flex flex-col items-center justify-center p-6 text-center ${
+      dark ? 'bg-[#1c0f26] text-white' : 'bg-[#FAF8F5] text-[#1E162B]'
+    }`}
+  >
+    <div className="w-10 h-10 rounded-full border-3 border-[#B48228] border-t-transparent animate-spin mb-3" />
+    <span className="font-cinzel text-xs font-bold tracking-wider uppercase opacity-75">
+      Loading...
+    </span>
+  </div>
+);
+
+const SectionAnchorFallback: React.FC<{ id: string }> = ({ id }) => (
+  <div id={id} className="py-12 text-center text-xs text-[#5D556A] opacity-60">
+    <div className="w-6 h-6 mx-auto rounded-full border-2 border-[#DEC38C] border-t-[#522B8A] animate-spin" />
+  </div>
+);
 
 function MainApp() {
   const [lang, setLang] = useState<string>(() => {
@@ -73,7 +133,6 @@ function MainApp() {
   const [isLangModalOpen, setIsLangModalOpen] = useState(false);
   const [isBankUpiModalOpen, setIsBankUpiModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<string>('Vedic Numerology (₹5,100)');
-  const t = getTranslation(lang);
 
   // Track real live visitors & page views starting from 1005
   const activeTrackedPath =
@@ -109,14 +168,14 @@ function MainApp() {
         hash === '#client-reviews-stories' ||
         hash === '#reviews'
       ) {
-        if (currentView !== 'home') setCurrentView('home');
+        setCurrentView('home');
         setTimeout(() => {
           const el =
             document.getElementById('client-reviews-stories') ||
             document.getElementById('reviews') ||
             document.getElementById('testimonials');
           if (el) el.scrollIntoView({ behavior: 'smooth' });
-        }, 150);
+        }, 180);
         return;
       }
 
@@ -140,26 +199,14 @@ function MainApp() {
         }
       }
 
-      if (
-        pathname === '/tariff' ||
-        pathname === '/services-tariff' ||
-        pathname === '/specialized-healing-services' ||
-        pathname === '/11-specialized-services' ||
-        pathname === '/all-16-divine-services' ||
-        hash === '#tariff' ||
-        hash === '#services-tariff' ||
-        hash === '#specialized-healing-services' ||
-        hash === '#all-16-divine-services'
-      ) {
+      if (pathname === '/tariff' || hash === '#tariff') {
         setCurrentView('tariff');
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
 
-      // Default home
-      if (pathname === '/' && !hash.startsWith('#pages/')) {
-        if (currentView !== 'home') setCurrentView('home');
-      }
+      // Normalize unknown routes cleanly back to home
+      setCurrentView('home');
     };
 
     handleUrlRoute();
@@ -229,7 +276,7 @@ function MainApp() {
       setTimeout(() => {
         const el = document.getElementById(targetId) || document.getElementById(id);
         if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 100);
+      }, 150);
       return;
     }
 
@@ -247,106 +294,106 @@ function MainApp() {
   };
 
   // ==========================================
-  // RENDER: ADMIN CMS PANEL
+  // RENDER: ADMIN CMS PANEL (LAZY LOADED)
   // ==========================================
   if (currentView === 'admin') {
     if (!isAdminLoggedIn) {
       return (
-        <AdminLogin
-          lang={lang}
-          onLoginSuccess={() => {
-            setIsAdminLoggedIn(true);
-            setAdminTab('dashboard');
-          }}
-          onBackToSite={() => navigateToView('home', '/')}
-        />
+        <Suspense fallback={<PageLoaderFallback dark />}>
+          <AdminLogin
+            lang={lang}
+            onLoginSuccess={() => {
+              setIsAdminLoggedIn(true);
+              setAdminTab('dashboard');
+            }}
+            onBackToSite={() => navigateToView('home', '/')}
+          />
+        </Suspense>
       );
     }
 
     return (
-      <AdminLayout
-        currentTab={adminTab}
-        onSelectTab={(tab) => {
-          setAdminTab(tab);
-          if (tab === 'create-page') setEditingPageId(null);
-        }}
-        onLogout={() => {
-          setIsAdminLoggedIn(false);
-          navigateToView('home', '/');
-        }}
-        onViewLiveSite={() => navigateToView('home', '/')}
-        lang={lang}
-      >
-        {adminTab === 'dashboard' && (
-          <AdminDashboard
-            onNavigateTab={(tab) => {
-              setAdminTab(tab);
-              if (tab === 'create-page') setEditingPageId(null);
-            }}
-            onEditPage={(id) => {
-              setEditingPageId(id);
-              setAdminTab('create-page');
-            }}
-            onPreviewPage={(slug) => navigateToDynamicPage(slug)}
-            lang={lang}
-          />
-        )}
+      <Suspense fallback={<PageLoaderFallback dark />}>
+        <AdminLayout
+          currentTab={adminTab}
+          onSelectTab={(tab) => {
+            setAdminTab(tab);
+            if (tab === 'create-page') setEditingPageId(null);
+          }}
+          onLogout={() => {
+            setIsAdminLoggedIn(false);
+            navigateToView('home', '/');
+          }}
+          onViewLiveSite={() => navigateToView('home', '/')}
+          lang={lang}
+        >
+          {adminTab === 'dashboard' && (
+            <AdminDashboard
+              onNavigateTab={(tab) => {
+                setAdminTab(tab);
+                if (tab === 'create-page') setEditingPageId(null);
+              }}
+              onEditPage={(id) => {
+                setEditingPageId(id);
+                setAdminTab('create-page');
+              }}
+              onPreviewPage={(slug) => navigateToDynamicPage(slug)}
+              lang={lang}
+            />
+          )}
 
-        {adminTab === 'site-editor' && (
-          <AdminSiteEditor
-            initialSection={siteEditorInitialSection}
-            lang={lang}
-            onPreviewSite={() => navigateToView('home', '/')}
-          />
-        )}
+          {adminTab === 'site-editor' && (
+            <AdminSiteEditor
+              initialSection={siteEditorInitialSection}
+              lang={lang}
+              onPreviewSite={() => navigateToView('home', '/')}
+            />
+          )}
 
-        {adminTab === 'pages' && (
-          <AdminPageList
-            onCreatePage={() => {
-              setEditingPageId(null);
-              setAdminTab('create-page');
-            }}
-            onEditPage={(id) => {
-              setEditingPageId(id);
-              setAdminTab('create-page');
-            }}
-            onEditCoreSection={(sectionKey) => {
-              setSiteEditorInitialSection(sectionKey);
-              setAdminTab('site-editor');
-            }}
-            onPreviewPage={(slug) => navigateToDynamicPage(slug)}
-            onPreviewSection={(sectionSlug) => {
-              navigateToView('home', '/');
-              setTimeout(() => {
-                if (sectionSlug.startsWith('#')) {
-                  scrollToSection(sectionSlug.replace('#', ''));
-                } else {
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }
-              }, 120);
-            }}
-            lang={lang}
-          />
-        )}
+          {adminTab === 'pages' && (
+            <AdminPageList
+              onCreatePage={() => {
+                setEditingPageId(null);
+                setAdminTab('create-page');
+              }}
+              onEditPage={(id) => {
+                setEditingPageId(id);
+                setAdminTab('create-page');
+              }}
+              onEditCoreSection={(sectionKey) => {
+                setSiteEditorInitialSection(sectionKey);
+                setAdminTab('site-editor');
+              }}
+              onPreviewPage={(slug) => navigateToDynamicPage(slug)}
+              onPreviewSection={(sectionSlug) => {
+                navigateToView('home', '/');
+                setTimeout(() => {
+                  if (sectionSlug.startsWith('#')) {
+                    scrollToSection(sectionSlug.replace('#', ''));
+                  } else {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }
+                }, 120);
+              }}
+              lang={lang}
+            />
+          )}
 
-        {adminTab === 'create-page' && (
-          <AdminPageBuilder
-            pageId={editingPageId}
-            onBack={() => setAdminTab('pages')}
-            onPageSaved={(_saved) => {
-              // Stay in builder or allow user to view
-            }}
-            onPreviewPublic={(slug) => navigateToDynamicPage(slug)}
-            lang={lang}
-          />
-        )}
+          {adminTab === 'create-page' && (
+            <AdminPageBuilder
+              pageId={editingPageId}
+              onBack={() => setAdminTab('pages')}
+              onPageSaved={() => {}}
+              onPreviewPublic={(slug) => navigateToDynamicPage(slug)}
+              lang={lang}
+            />
+          )}
 
-        {adminTab === 'media' && <AdminMediaLibrary lang={lang} />}
-
-        {adminTab === 'settings' && <AdminSettings lang={lang} />}
-
-        {adminTab === 'seo' && <AdminSeoDashboard lang={lang} />}
-      </AdminLayout>
+          {adminTab === 'media' && <AdminMediaLibrary lang={lang} />}
+          {adminTab === 'settings' && <AdminSettings lang={lang} />}
+          {adminTab === 'seo' && <AdminSeoDashboard lang={lang} />}
+        </AdminLayout>
+      </Suspense>
     );
   }
 
@@ -466,28 +513,32 @@ function MainApp() {
       <main className="flex-grow">
         {/* VIEW 1: DYNAMIC CMS PAGE (/pages/:slug) */}
         {currentView === 'dynamic-page' ? (
-          <DynamicPageView
-            slug={currentSlug}
-            onBackToHome={() => navigateToView('home', '/')}
-            onSelectServiceForBooking={(srv) => {
-              navigateToView('home', '/');
-              handleSelectServiceForBooking(srv);
-            }}
-            onOpenTariff={() => navigateToView('tariff', '/tariff')}
-            onOpenBankUpi={() => setIsBankUpiModalOpen(true)}
-            lang={lang}
-          />
+          <Suspense fallback={<PageLoaderFallback />}>
+            <DynamicPageView
+              slug={currentSlug}
+              onBackToHome={() => navigateToView('home', '/')}
+              onSelectServiceForBooking={(srv) => {
+                navigateToView('home', '/');
+                handleSelectServiceForBooking(srv);
+              }}
+              onOpenTariff={() => navigateToView('tariff', '/tariff')}
+              onOpenBankUpi={() => setIsBankUpiModalOpen(true)}
+              lang={lang}
+            />
+          </Suspense>
         ) : currentView === 'tariff' ? (
           /* VIEW 2: 11 HEALING SERVICES TARIFF & RATE CARD */
-          <TariffView
-            lang={lang}
-            onBackToHome={() => navigateToView('home', '/')}
-            onBookService={(srv) => {
-              navigateToView('home', '/');
-              handleSelectServiceForBooking(srv);
-            }}
-            onOpenBrandSettings={() => setIsBankUpiModalOpen(true)}
-          />
+          <Suspense fallback={<PageLoaderFallback />}>
+            <TariffView
+              lang={lang}
+              onBackToHome={() => navigateToView('home', '/')}
+              onBookService={(srv) => {
+                navigateToView('home', '/');
+                handleSelectServiceForBooking(srv);
+              }}
+              onOpenBrandSettings={() => setIsBankUpiModalOpen(true)}
+            />
+          </Suspense>
         ) : (
           /* VIEW 3: MAIN FULL HOME SANCTUARY */
           <>
@@ -515,25 +566,31 @@ function MainApp() {
             />
 
             {/* 5. Interactive Vedic Numerology Calculator */}
-            <VedicCalculatorSection
-              lang={lang}
-              onBookWithNumbers={(notes) => {
-                setSelectedService(`Vedic Numerology Analysis (${notes})`);
-                scrollToSection('contact');
-              }}
-            />
+            <Suspense fallback={<SectionAnchorFallback id="calculator" />}>
+              <VedicCalculatorSection
+                lang={lang}
+                onBookWithNumbers={(notes) => {
+                  setSelectedService(`Vedic Numerology Analysis (${notes})`);
+                  scrollToSection('contact');
+                }}
+              />
+            </Suspense>
 
             {/* 6. Daily Intuitive Tarot Oracle Card Spread */}
-            <TarotOracleSection
-              lang={lang}
-              onBookTarot={(notes) => {
-                setSelectedService(`Tarot Intuitive Consultation (${notes})`);
-                scrollToSection('contact');
-              }}
-            />
+            <Suspense fallback={<SectionAnchorFallback id="tarot" />}>
+              <TarotOracleSection
+                lang={lang}
+                onBookTarot={(notes) => {
+                  setSelectedService(`Tarot Intuitive Consultation (${notes})`);
+                  scrollToSection('contact');
+                }}
+              />
+            </Suspense>
 
-            {/* 7. 40+ National Awards, Conclaves & Honors */}
-            <AwardsSection lang={lang} />
+            {/* 7. 6 Verified National Awards & Honors */}
+            <Suspense fallback={<SectionAnchorFallback id="honors" />}>
+              <AwardsSection lang={lang} />
+            </Suspense>
 
             {/* 8. Consultation Charges & 4-Step Process */}
             <PricingConsultationSection
@@ -547,13 +604,15 @@ function MainApp() {
             <FaqSection lang={lang} />
 
             {/* 10. Authentic Client Reflections & Stories */}
-            <TestimonialsSection
-              lang={lang}
-              onOpenBooking={(serviceName) => {
-                if (serviceName) setSelectedService(serviceName);
-                scrollToSection('contact');
-              }}
-            />
+            <Suspense fallback={<SectionAnchorFallback id="reviews" />}>
+              <TestimonialsSection
+                lang={lang}
+                onOpenBooking={(serviceName) => {
+                  if (serviceName) setSelectedService(serviceName);
+                  scrollToSection('contact');
+                }}
+              />
+            </Suspense>
 
             {/* Social Share & Promotion Widget */}
             <div className="max-w-4xl mx-auto px-4 pb-8 pt-0">
@@ -565,10 +624,12 @@ function MainApp() {
             </div>
 
             {/* 11. Contact & Direct WhatsApp Booking Form */}
-            <ContactBookingSection
-              lang={lang}
-              preSelectedService={selectedService}
-            />
+            <Suspense fallback={<SectionAnchorFallback id="contact" />}>
+              <ContactBookingSection
+                lang={lang}
+                preSelectedService={selectedService}
+              />
+            </Suspense>
           </>
         )}
       </main>
@@ -582,20 +643,28 @@ function MainApp() {
         onOpenDynamicPage={navigateToDynamicPage}
       />
 
-      {/* Multi-Language Selector Modal */}
-      <LanguageSelectorModal
-        isOpen={isLangModalOpen}
-        onClose={() => setIsLangModalOpen(false)}
-        currentLang={lang}
-        onSelectLang={handleSelectLang}
-      />
+      {/* Multi-Language Selector Modal (Only mounted & fetched when opened) */}
+      {isLangModalOpen && (
+        <Suspense fallback={null}>
+          <LanguageSelectorModal
+            isOpen={isLangModalOpen}
+            onClose={() => setIsLangModalOpen(false)}
+            currentLang={lang}
+            onSelectLang={handleSelectLang}
+          />
+        </Suspense>
+      )}
 
-      {/* Bank & UPI Payment Details Modal */}
-      <BankUpiModal
-        isOpen={isBankUpiModalOpen}
-        onClose={() => setIsBankUpiModalOpen(false)}
-        lang={lang}
-      />
+      {/* Bank & UPI Payment Details Modal (Only mounted & fetched when opened) */}
+      {isBankUpiModalOpen && (
+        <Suspense fallback={null}>
+          <BankUpiModal
+            isOpen={isBankUpiModalOpen}
+            onClose={() => setIsBankUpiModalOpen(false)}
+            lang={lang}
+          />
+        </Suspense>
+      )}
 
       {/* Floating Action Quick Buttons (Responsive for 320px Mobile -> Desktop) */}
       <div className="fixed bottom-3 right-3 left-3 sm:left-auto sm:bottom-5 sm:right-5 z-40 flex flex-wrap sm:flex-nowrap items-center justify-end gap-1.5 sm:gap-2 pointer-events-none [&>*]:pointer-events-auto print:hidden">

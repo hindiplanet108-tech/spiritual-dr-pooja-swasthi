@@ -19,7 +19,6 @@ import poojaAuthenticPhoto from '../assets/images/pooja_awasthi_portrait.jpeg';
 import { SEOHead } from './SEOHead';
 import { Breadcrumb } from './Breadcrumb';
 import { SocialShare } from './SocialShare';
-import { UpiQrCode } from './UpiQrCode';
 
 interface TariffViewProps {
   onBackToHome: () => void;
@@ -265,6 +264,8 @@ export const TariffView: React.FC<TariffViewProps> = ({
                 <img
                   src={poojaAuthenticPhoto}
                   alt="Dr. Pooja Awasthi"
+                  loading="eager"
+                  decoding="async"
                   className="w-full h-full object-cover object-top rounded-xl"
                   onError={(e) => {
                     const target = e.currentTarget;
@@ -306,6 +307,7 @@ export const TariffView: React.FC<TariffViewProps> = ({
                 <img
                   src="/assets/aistudio/Screenshot_2026-11-17_120046_1b5aa9a9.png"
                   alt={`UPI QR Code - ${bankDetails.holder} (${bankDetails.upiId})`}
+                  decoding="async"
                   className="w-28 h-28 object-contain rounded-lg"
                   onError={(e) => {
                     const target = e.currentTarget;
@@ -528,6 +530,8 @@ export const TariffView: React.FC<TariffViewProps> = ({
                     <img
                       src={customQrImage || bankDetails.qrImage}
                       alt={`UPI Payment QR Code - ${bankDetails.holder} (${bankDetails.upiId})`}
+                      loading="lazy"
+                      decoding="async"
                       className="w-48 h-48 object-contain rounded-lg"
                       onError={(e) => {
                         const target = e.currentTarget;

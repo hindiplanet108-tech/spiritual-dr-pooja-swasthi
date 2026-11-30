@@ -220,7 +220,7 @@ export const Footer: React.FC<FooterProps> = ({
               )}
               <li>
                 <a href="#honors" className="hover:text-[#522B8A] transition-colors">
-                  {lang === 'hi' ? 'प्रमाण-पत्र एवं सम्मान (40+)' : 'Honors & Gallery (40+)'}
+                  {lang === 'hi' ? 'प्रमाण-पत्र एवं सम्मान (6)' : 'Honors & Gallery (6)'}
                 </a>
               </li>
               <li>
@@ -256,6 +256,15 @@ export const Footer: React.FC<FooterProps> = ({
                       className="hover:text-[#522B8A] transition-colors text-left cursor-pointer"
                     >
                       {lang === 'hi' ? 'रुद्राक्ष व असली रत्न सलाह' : 'Rudraksha & Gemstone Therapy'}
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => onOpenDynamicPage('vastu-aura-cleansing')}
+                      className="hover:text-[#522B8A] transition-colors text-left cursor-pointer"
+                    >
+                      {lang === 'hi' ? 'वास्तु व औरा शुद्धि' : 'Vastu & Aura Cleansing'}
                     </button>
                   </li>
                 </>

@@ -117,6 +117,8 @@ export const PricingConsultationSection: React.FC<PricingConsultationSectionProp
                     <img
                       src="/28.jpeg"
                       alt="Dr. Pooja Awasthi"
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover object-top rounded-xl"
                       onError={(e) => {
                         const target = e.currentTarget;

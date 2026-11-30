@@ -45,12 +45,10 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [quickLinksOpen, setQuickLinksOpen] = useState(false);
-  const [sacredServicesOpen, setSacredServicesOpen] = useState(false);
   const [pagesDropdownOpen, setPagesDropdownOpen] = useState(false);
   const [mobileServicesSubOpen, setMobileServicesSubOpen] = useState(false);
 
   const quickLinksRef = useRef<HTMLDivElement>(null);
-  const sacredServicesRef = useRef<HTMLDivElement>(null);
   const pagesDropdownRef = useRef<HTMLDivElement>(null);
 
   const currentLangObj = ALL_LANGUAGES.find((l) => l.code === lang) || ALL_LANGUAGES[0];
@@ -69,9 +67,6 @@ export const Navbar: React.FC<NavbarProps> = ({
       if (quickLinksRef.current && !quickLinksRef.current.contains(target)) {
         setQuickLinksOpen(false);
       }
-      if (sacredServicesRef.current && !sacredServicesRef.current.contains(target)) {
-        setSacredServicesOpen(false);
-      }
       if (pagesDropdownRef.current && !pagesDropdownRef.current.contains(target)) {
         setPagesDropdownOpen(false);
       }
@@ -83,7 +78,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   const handleNav = (id: string) => {
     setMobileMenuOpen(false);
     setQuickLinksOpen(false);
-    setSacredServicesOpen(false);
     setPagesDropdownOpen(false);
 
     if (onNavigate) {
@@ -250,7 +244,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                   type="button"
                   onClick={() => {
                     setQuickLinksOpen(!quickLinksOpen);
-                    setSacredServicesOpen(false);
                     setPagesDropdownOpen(false);
                   }}
                   className={`flex items-center gap-1 px-2.5 py-2 rounded-lg hover:text-[#522B8A] hover:bg-[#F4F0FA] transition-colors cursor-pointer ${
@@ -306,7 +299,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       className="w-full text-left px-3.5 py-2.5 text-xs text-[#522B8A] hover:bg-[#F4F0FA] transition-colors flex items-center gap-2 font-semibold cursor-pointer"
                     >
                       <Trophy size={13} className="text-[#B48228]" />
-                      <span>{lang === 'hi' ? '★ 40+ सम्मान व फोटो गैलरी' : '★ 40+ Honors & Photo Gallery'}</span>
+                      <span>{lang === 'hi' ? '★ 6 राष्ट्रीय सम्मान व फोटो गैलरी' : '★ 6 Honors & Photo Gallery'}</span>
                     </button>
                     <button
                       type="button"
@@ -395,7 +388,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="hover:text-[#522B8A] hover:bg-[#F4F0FA] transition-colors px-2.5 py-2 flex items-center gap-1.5 text-[#3C3547] rounded-lg cursor-pointer"
               >
                 <Trophy size={13} className="text-[#B48228]" />
-                <span>{lang === 'hi' ? 'सम्मान गैलरी' : 'Honors (40+)'}</span>
+                <span>{lang === 'hi' ? 'सम्मान गैलरी (6)' : 'Honors (6)'}</span>
               </button>
 
               {/* Dropdown 3: Custom CMS Pages */}
@@ -405,7 +398,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={() => {
                     setPagesDropdownOpen(!pagesDropdownOpen);
                     setQuickLinksOpen(false);
-                    setSacredServicesOpen(false);
                   }}
                   className={`flex items-center gap-1 px-2.5 py-2 rounded-lg hover:text-[#522B8A] hover:bg-[#F4F0FA] transition-colors cursor-pointer ${
                     pagesDropdownOpen ? 'text-[#522B8A] bg-[#F4F0FA]' : ''
@@ -636,7 +628,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="w-full text-left py-2.5 px-3 text-xs text-[#1E162B] font-semibold bg-white rounded-lg border border-[#E5DFD5] flex items-center gap-2"
               >
                 <Trophy size={14} className="text-[#B48228]" />
-                <span>{lang === 'hi' ? '★ 40+ सम्मान व फोटो गैलरी' : '★ 40+ Honors & Photo Gallery'}</span>
+                <span>{lang === 'hi' ? '★ 6 राष्ट्रीय सम्मान व फोटो गैलरी' : '★ 6 Honors & Photo Gallery'}</span>
               </button>
 
               <button
@@ -723,6 +715,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </button>
                 <button type="button" onClick={() => { setMobileMenuOpen(false); onOpenDynamicPage('rudraksha-ratna-therapy'); }} className="w-full text-left py-1.5 px-3 text-xs text-[#4A4356] hover:bg-white rounded">
                   ✦ {lang === 'hi' ? 'रुद्राक्ष एवं सिद्ध रत्न चिकित्सा' : 'Rudraksha & Gemstone Therapy'}
+                </button>
+                <button type="button" onClick={() => { setMobileMenuOpen(false); onOpenDynamicPage('vastu-aura-cleansing'); }} className="w-full text-left py-1.5 px-3 text-xs text-[#4A4356] hover:bg-white rounded">
+                  ✦ {lang === 'hi' ? 'वास्तु दोष निवारण व औरा शुद्धि' : 'Vastu & Aura Cleansing'}
                 </button>
               </div>
             )}
